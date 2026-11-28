@@ -80,11 +80,36 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Copy Shareable Link Button
+  const copyLinkBtn = document.getElementById('copyLinkBtn');
+  if (copyLinkBtn) {
+    copyLinkBtn.addEventListener('click', async () => {
+      const shareUrl = `${window.location.origin}${window.location.pathname}`;
+      const originalText = copyLinkBtn.textContent;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+      } catch (e) {
+        const tmp = document.createElement('textarea');
+        tmp.value = shareUrl;
+        tmp.style.position = 'fixed';
+        tmp.style.opacity = '0';
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+      }
+      copyLinkBtn.textContent = '✅ Ссылка скопирована!';
+      setTimeout(() => {
+        copyLinkBtn.textContent = originalText;
+      }, 2200);
+    });
+  }
+
   // Budget Calculator
   const rates = {
     PLN: { symbol: 'PLN', rate: 1 },
-    EUR: { symbol: '€', rate: 0.23 },
-    NOK: { symbol: 'NOK', rate: 2.65 }
+    EUR: { symbol: '€', rate: 0.232 },
+    NOK: { symbol: 'NOK', rate: 2.50 }
   };
 
   // Base tier values per person in PLN (validated 2026/2027 operator pricing + Oslo meetup night)
@@ -125,7 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   let currentTier = 'standard';
-  let currentGroupSize = 7;
+  let currentGroupSize = 4;
   let currentCurrency = 'PLN';
 
   const groupBtns = document.querySelectorAll('[data-group]');
@@ -200,6 +225,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setItem('bSnowmobile', sledAdjusted);
     setItem('bDogsled', tierData.dogsled);
     setItem('bFood', tierData.food);
+    setItem('bExtras', tierData.weapon + tierData.transfers);
   }
 
   groupBtns.forEach(btn => {

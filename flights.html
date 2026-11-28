@@ -255,39 +255,40 @@
         <span>•</span>
         <span>Сбор в Осло (OSL) за 1 день</span>
         <span>•</span>
-        <span>6–8 человек</span>
+        <span>4 человека ⭐ (по умолчанию)</span>
       </div>
       <h1>Центр Покупки Авиабилетов</h1>
       <p class="hero-subtitle">
-        Полная схема стыковки трёх городов — <strong>Варшава (3–5 чел.)</strong>, <strong>Краков (2 чел.)</strong> и <strong>Амстердам (1 чел.)</strong> — со встречей за 1 день в Осло и общим перелётом всей командой в одном самолёте на Шпицберген.
+        Полная схема перелётов для основной группы из <strong>4 человек ⭐</strong> (а также масштабирование до 6–8 чел.) из <strong>Варшавы</strong>, <strong>Кракова</strong> и <strong>Амстердама</strong> со встречей за 1 день в Осло и общим перелётом в одном самолёте на Шпицберген.
       </p>
       <div class="hero-actions" style="margin-bottom: 35px;">
-        <a href="#flight-calc" class="btn btn-primary">Рассчитать билеты на всех</a>
+        <a href="#flight-calc" class="btn btn-primary">Рассчитать билеты (4 чел.)</a>
         <a href="#cities" class="btn btn-secondary">Рейсы из Варшавы, Кракова, Амстердама</a>
         <a href="index.html" class="btn btn-secondary">← Вернуться к программе тура</a>
+        <button type="button" id="copyFlightsLinkBtn" class="btn btn-secondary">📋 Скопировать ссылку</button>
       </div>
 
       <!-- KPI Summary -->
       <div class="kpi-grid">
         <div class="kpi-card">
+          <div class="kpi-icon">🐻‍❄️</div>
+          <div class="kpi-value">Группа: 4 чел. ⭐</div>
+          <div class="kpi-label">Идеально: 2 Twin • 1 гид в леднике • 1 бронь или 2+2</div>
+        </div>
+        <div class="kpi-card">
           <div class="kpi-icon">🇵🇱</div>
-          <div class="kpi-value">Варшава: 3–5 чел.</div>
+          <div class="kpi-value">Варшава (WAW)</div>
           <div class="kpi-label">WAW → OSL (LOT / Norwegian)</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-icon">🏰</div>
-          <div class="kpi-value">Краков: 2 чел.</div>
+          <div class="kpi-value">Краков (KRK)</div>
           <div class="kpi-label">KRK → OSL (Norwegian / Wizz)</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-icon">🇳🇱</div>
-          <div class="kpi-value">Амстердам: 1 чел.</div>
+          <div class="kpi-value">Амстердам (AMS)</div>
           <div class="kpi-label">AMS → OSL (Norwegian / SAS / KLM)</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-icon">🐻‍❄️</div>
-          <div class="kpi-value">Вместе: 6–8 чел.</div>
-          <div class="kpi-label">OSL ↔ LYR (Один общий рейс!)</div>
         </div>
       </div>
     </div>
@@ -746,18 +747,22 @@
       <div class="section-header">
         <span class="section-tag">Калькулятор покупки билетов</span>
         <h2 class="section-title">Точный Расчёт Перелётов и Отеля в Осло по Городам</h2>
-        <p class="section-desc">Выберите число людей из Варшавы (3–5), режим багажа и валюту.</p>
+        <p class="section-desc">По умолчанию выбрана группа из <strong>4 человек ⭐</strong> — можно переключить состав городов, багаж и валюту.</p>
       </div>
 
       <div class="glass-panel">
         <div class="calc-container">
           <div class="calc-controls">
             <div class="control-group">
-              <label class="control-label">Участники из Варшавы (WAW) — плюс Краков (2) и Амстердам (1):</label>
-              <div class="btn-group" id="wawCountGroup">
-                <button class="btn-toggle" data-waw="3">3 из Варшавы (Всего 6 чел.)</button>
-                <button class="btn-toggle active" data-waw="4">4 из Варшавы (Всего 7 чел.)</button>
-                <button class="btn-toggle" data-waw="5">5 из Варшавы (Всего 8 чел.)</button>
+              <label class="control-label">Состав группы по городам вылета (по умолчанию — 4 чел.):</label>
+              <div class="btn-group" id="presetGroup">
+                <button class="btn-toggle active" data-preset="4-0-0">4 чел. (4 WAW) ⭐</button>
+                <button class="btn-toggle" data-preset="2-2-0">4 чел. (2 WAW + 2 KRK)</button>
+                <button class="btn-toggle" data-preset="1-2-1">4 чел. (1 WAW + 2 KRK + 1 AMS)</button>
+                <button class="btn-toggle" data-preset="3-0-1">4 чел. (3 WAW + 1 AMS)</button>
+                <button class="btn-toggle" data-preset="3-2-1">6 чел. (3+2+1)</button>
+                <button class="btn-toggle" data-preset="4-2-1">7 чел. (4+2+1)</button>
+                <button class="btn-toggle" data-preset="5-2-1">8 чел. (5+2+1)</button>
               </div>
             </div>
 
@@ -790,38 +795,38 @@
 
           <div class="calc-result-box">
             <div>
-              <div class="calc-total-label">Общий бюджет перелётов всей группы (<span id="fcTotalPax">7</span> чел.):</div>
-              <div class="calc-total-value" id="fcGrandTotal">15 190 PLN</div>
-              <div class="calc-subtotal-value" id="fcAvgPerPerson">В среднем на участника: ~2 170 PLN</div>
+              <div class="calc-total-label">Общий бюджет перелётов всей группы (<span id="fcTotalPax">4</span> чел.):</div>
+              <div class="calc-total-value" id="fcGrandTotal">8 160 PLN</div>
+              <div class="calc-subtotal-value" id="fcAvgPerPerson">В среднем на участника (4 WAW): ~2 040 PLN</div>
             </div>
 
             <ul class="calc-breakdown-list">
               <li class="calc-breakdown-item">
-                <span>🇵🇱 Из Варшавы (на 1 чел. все билеты <span class="oslo-lbl">+ Осло</span>):</span>
-                <span id="fcWawPerPax">2 120 PLN</span>
+                <span>🇵🇱 Из Варшавы (на 1 чел. все билеты <span class="oslo-lbl">+ ночь в Осло</span>):</span>
+                <span id="fcWawPerPax">2 040 PLN</span>
               </li>
               <li class="calc-breakdown-item">
-                <span>🏰 Из Кракова (на 1 чел. все билеты <span class="oslo-lbl">+ Осло</span>):</span>
-                <span id="fcKrkPerPax">2 150 PLN</span>
+                <span>🏰 Из Кракова (на 1 чел. все билеты <span class="oslo-lbl">+ ночь в Осло</span>):</span>
+                <span id="fcKrkPerPax">2 060 PLN</span>
               </li>
               <li class="calc-breakdown-item">
-                <span>🇳🇱 Из Амстердама (на 1 чел. все билеты <span class="oslo-lbl">+ Осло</span>):</span>
-                <span id="fcAmsPerPax">2 410 PLN</span>
+                <span>🇳🇱 Из Амстердама (на 1 чел. все билеты <span class="oslo-lbl">+ ночь в Осло</span>):</span>
+                <span id="fcAmsPerPax">2 350 PLN</span>
               </li>
               <li class="calc-breakdown-item" style="padding-top: 8px; border-top: 1px dashed rgba(255,255,255,0.15);">
                 <span>✈️ Из них общий перелёт OSL ↔ LYR (на 1 чел.):</span>
-                <span id="fcLyrLeg">1 320 PLN</span>
+                <span id="fcLyrLeg">1 260 PLN</span>
               </li>
             </ul>
           </div>
         </div>
       </div>
 
-      <!-- Master Static Cost Table for 6, 7, and 8 People -->
+      <!-- Master Static Cost Table for 4, 6, 7, and 8 People -->
       <div class="glass-panel" style="margin-top: 28px;">
         <h3 style="font-size: 1.25rem; color: #fff; margin-bottom: 8px;">📊 Сводная Смета Расходов: Сейчас (Билеты + Осло) и Полный Бюджет Экспедиции</h3>
         <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 18px;">
-          Расчёт для стандартного пакета с умным шерингом багажа (1 чемодан 23 кг на двоих): подлёты из 3 городов, 1 ночь сбора в Осло, перелёт OSL↔LYR, 4 ночи отеля в Лонгйире, ночёвка в ледяной пещере (со спальником и 2 гидами), снегоходы, хаски, баня SvalBad и питание.
+          Расчёт для стандартного пакета с умным шерингом багажа (1 чемодан 23 кг на двоих): подлёты, 1 ночь сбора в Осло, перелёт OSL↔LYR, 4 ночи отеля в Лонгйире, ночёвка в ледяной пещере (со спальником), снегоходы, оружие, хаски, трансферы и питание. <strong>Для 4 человек ⭐ нет доплат за Single и 2-го гида в леднике!</strong>
         </p>
         <div class="mobile-scroll-hint">← Прокрутите таблицу вбок →</div>
         <div class="matrix-table-wrap">
@@ -829,65 +834,75 @@
             <thead>
               <tr>
                 <th>Статья расходов / Город вылета</th>
+                <th style="background: rgba(56, 189, 248, 0.14);">4 чел. ⭐ (По умолчанию)</th>
                 <th>6 чел. (3 WAW + 2 KRK + 1 AMS)</th>
-                <th>7 чел. (4 WAW + 2 KRK + 1 AMS) ⭐</th>
+                <th>7 чел. (4 WAW + 2 KRK + 1 AMS)</th>
                 <th>8 чел. (5 WAW + 2 KRK + 1 AMS)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>🇵🇱 <strong>Билеты + Осло: 1 чел. из Варшавы</strong></td>
+                <td style="background: rgba(56, 189, 248, 0.05);"><strong>~2 040 PLN</strong> (~€473)</td>
                 <td><strong>~2 040 PLN</strong> (~€473)</td>
                 <td><strong>~2 065 PLN</strong> (~€479)</td>
                 <td><strong>~2 040 PLN</strong> (~€473)</td>
               </tr>
               <tr>
                 <td>🏰 <strong>Билеты + Осло: 1 чел. из Кракова</strong></td>
+                <td style="background: rgba(56, 189, 248, 0.05);"><strong>~2 060 PLN</strong> (~€478)</td>
                 <td><strong>~2 060 PLN</strong> (~€478)</td>
                 <td><strong>~2 085 PLN</strong> (~€484)</td>
                 <td><strong>~2 060 PLN</strong> (~€478)</td>
               </tr>
               <tr>
                 <td>🇳🇱 <strong>Билеты + Осло: 1 чел. из Амстердама</strong></td>
+                <td style="background: rgba(56, 189, 248, 0.05);"><strong>~2 350 PLN</strong> (~€545)</td>
                 <td><strong>~2 350 PLN</strong> (~€545)</td>
                 <td><strong>~2 375 PLN</strong> (~€551)</td>
                 <td><strong>~2 350 PLN</strong> (~€545)</td>
               </tr>
               <tr style="background: rgba(56, 189, 248, 0.08);">
                 <td>💳 <strong>ИТОГО СЕЙЧАС (Все билеты + Ночь в Осло на группу)</strong></td>
+                <td><strong>~8 160 – 8 510 PLN</strong> (~€1 895–€1 975)</td>
                 <td><strong>~12 590 PLN</strong> (~€2 920)</td>
-                <td><strong>~14 805 PLN</strong> (~€3 435)</td>
+                <td><strong>~14 810 PLN</strong> (~€3 435)</td>
                 <td><strong>~16 670 PLN</strong> (~€3 865)</td>
               </tr>
               <tr>
-                <td>🏔️ <strong>Расходы на Шпицбергене (на 1 чел.)</strong><br><span style="font-size: 0.8rem; color: var(--text-muted);">Отель, ледяная пещера 5100 NOK + 2-й гид, снегоход, оружие, хаски, еда</span></td>
-                <td><strong>~6 910 PLN / чел.</strong> (~€1 600)<br><span style="font-size: 0.8rem; color: var(--text-muted);">Чётная группа: без Single-доплат!</span></td>
-                <td><strong>~7 185 PLN / чел.</strong> (~€1 665)<br><span style="font-size: 0.8rem; color: var(--text-muted);">Учтён Single-номер и 4-й снегоход</span></td>
-                <td><strong>~6 850 PLN / чел.</strong> (~€1 590)<br><span style="font-size: 0.8rem; color: var(--text-muted);">Идеальная чётная экономика 4×2!</span></td>
+                <td>🏔️ <strong>Расходы на Шпицбергене (на 1 чел.)</strong><br><span style="font-size: 0.8rem; color: var(--text-muted);">Отель, ледяная пещера 5100 NOK, снегоход, оружие, хаски, еда, трансферы</span></td>
+                <td style="background: rgba(56, 189, 248, 0.05);"><strong>~6 640 PLN / чел.</strong> (~€1 540)<br><span style="font-size: 0.8rem; color: var(--accent-emerald);">⭐ 1 гид в леднике, 2 Twin, 2 снегохода!</span></td>
+                <td><strong>~6 875 PLN / чел.</strong> (~€1 595)<br><span style="font-size: 0.8rem; color: var(--text-muted);">Чётная группа + 2-й гид в леднике</span></td>
+                <td><strong>~7 155 PLN / чел.</strong> (~€1 660)<br><span style="font-size: 0.8rem; color: var(--text-muted);">Single-номер + 4-й снегоход + 2-й гид</span></td>
+                <td><strong>~6 815 PLN / чел.</strong> (~€1 580)<br><span style="font-size: 0.8rem; color: var(--text-muted);">Чётная 4×2 + 2-й гид (уточнить лимит!)</span></td>
               </tr>
               <tr>
-                <td>🚢 <em>Опционально: Катер к моржам / Brim Explorer (День 4)</em></td>
+                <td>🚢 <em>Опционально: Катер к моржам / Brim Explorer / Баня SvalBad</em></td>
+                <td style="background: rgba(56, 189, 248, 0.05);"><em>Катер +865–980 / Баня +115–280 PLN</em></td>
                 <td><em>+865–980 PLN / чел.</em></td>
                 <td><em>+865–980 PLN / чел.</em></td>
                 <td><em>+865–980 PLN / чел.</em></td>
               </tr>
               <tr style="background: rgba(16, 185, 129, 0.12);">
                 <td>🏆 <strong>ВЕСЬ ТУР «ПОД КЛЮЧ» НА 1 ЧЕЛ. (Варшава / Краков)</strong></td>
-                <td><strong>~8 950 PLN</strong> (~€2 075)</td>
-                <td><strong>~9 260 PLN</strong> (~€2 150)</td>
-                <td><strong>~8 890 PLN</strong> (~€2 060)</td>
+                <td><strong>~8 725 PLN</strong> (~€2 025)</td>
+                <td><strong>~8 960 PLN</strong> (~€2 080)</td>
+                <td><strong>~9 240 PLN</strong> (~€2 145)</td>
+                <td><strong>~8 900 PLN</strong> (~€2 065)</td>
               </tr>
               <tr style="background: rgba(16, 185, 129, 0.12);">
                 <td>🏆 <strong>ВЕСЬ ТУР «ПОД КЛЮЧ» НА 1 ЧЕЛ. (Амстердам)</strong></td>
-                <td><strong>~9 260 PLN</strong> (~€2 150)</td>
-                <td><strong>~9 560 PLN</strong> (~€2 215)</td>
-                <td><strong>~9 200 PLN</strong> (~€2 135)</td>
+                <td><strong>~9 035 PLN</strong> (~€2 095)</td>
+                <td><strong>~9 270 PLN</strong> (~€2 150)</td>
+                <td><strong>~9 550 PLN</strong> (~€2 215)</td>
+                <td><strong>~9 210 PLN</strong> (~€2 135)</td>
               </tr>
               <tr style="background: rgba(37, 99, 235, 0.18);">
                 <td>💰 <strong>ОБЩИЙ БЮДЖЕТ ВСЕЙ ЭКСПЕДИЦИИ НА ГРУППУ</strong></td>
-                <td><strong>~54 050 PLN</strong> (~€12 540)</td>
-                <td><strong>~65 100 PLN</strong> (~€15 100)</td>
-                <td><strong>~71 470 PLN</strong> (~€16 580)</td>
+                <td><strong>~34 900 PLN</strong> (~€8 100)</td>
+                <td><strong>~53 750 PLN</strong> (~€12 470)</td>
+                <td><strong>~64 695 PLN</strong> (~€15 010)</td>
+                <td><strong>~71 200 PLN</strong> (~€16 520)</td>
               </tr>
             </tbody>
           </table>
@@ -901,7 +916,7 @@
     <div class="container">
       <div class="section-header">
         <span class="section-tag">Чек-лист покупки • Без ошибок</span>
-        <h2 class="section-title">Протокол Покупки Билетов на 6–8 Человек</h2>
+        <h2 class="section-title">Протокол Покупки Билетов на 4 Человека (и до 8 чел.)</h2>
         <p class="section-desc">Выполните эти 4 шага по порядку во время созвона группы (до окончания Black Week 1 декабря 2026!).</p>
       </div>
 
@@ -910,7 +925,7 @@
           <div class="protocol-num">1</div>
           <h3 style="color: #fff; font-size: 1.08rem; margin-bottom: 8px;">Проверьте тариф на «1 пассажира»</h3>
           <p style="color: var(--text-muted); font-size: 0.9rem;">
-            Откройте выбранную дату <code>OSL ↔ LYR</code> на <strong>Norwegian</strong> и <strong>SAS</strong> сначала на <strong>1 взрослого</strong>. Запомните базовую цену! Если при вводе 6–8 человек цена за билет прыгает вверх — значит дешёвых мест осталось 2–4 штуки.
+            Откройте выбранную дату <code>OSL ↔ LYR</code> на <strong>Norwegian</strong> и <strong>SAS</strong> сначала на <strong>1 взрослого</strong>. Запомните базовую цену! Если при вводе 4 человек цена прыгает вверх — значит дешёвых мест осталось 2–3 штуки.
           </p>
         </div>
 
@@ -918,7 +933,7 @@
           <div class="protocol-num">2</div>
           <h3 style="color: #fff; font-size: 1.08rem; margin-bottom: 8px;">Первым купите общий рейс OSL ↔ LYR!</h3>
           <p style="color: var(--text-muted); font-size: 0.9rem;">
-            Сначала бронируем <strong>главный дефицитный перелёт Осло ↔ Шпицберген</strong> на всех 6–8 участников (разбив на 2–3 корзины по 2–4 чел., чтобы забрать дешёвый тариф!). Только когда места в самолёте на Шпицберген у всех на руках — переходим к подлётам.
+            Сначала бронируем <strong>главный перелёт Осло ↔ Шпицберген</strong> на всех 4 участников (одной бронью или разбив на <strong>2 + 2</strong>, чтобы забрать нижний тариф!). Только когда места на Шпицберген у всех на руках — переходим к подлётам.
           </p>
         </div>
 
@@ -926,7 +941,7 @@
           <div class="protocol-num">3</div>
           <h3 style="color: #fff; font-size: 1.08rem; margin-bottom: 8px;">Подлёты из WAW, KRK и AMS в OSL</h3>
           <p style="color: var(--text-muted); font-size: 0.9rem;">
-            Каждая подгруппа берёт свой рейс в <strong>OSL (не TRF!)</strong> на <strong>День 0</strong>. Для Кракова проверьте единый обратный билет Norwegian <code>LYR → OSL → KRK</code> (если обратно летите на <code>DY391</code>!). Распределите 3–4 сдаваемых чемодана 23 кг между участниками.
+            Каждая подгруппа берёт свой рейс в <strong>OSL (не TRF!)</strong> на <strong>День 0</strong>. Для Кракова проверьте единый обратный билет Norwegian <code>LYR → OSL → KRK</code> (если обратно летите на <code>DY391</code>!). На четверых достаточно <strong>2 общих чемодана по 23 кг</strong>.
           </p>
         </div>
 
@@ -934,7 +949,7 @@
           <div class="protocol-num">4</div>
           <h3 style="color: #fff; font-size: 1.08rem; margin-bottom: 8px;">Бронь отеля в Осло с бесплатной отменой</h3>
           <p style="color: var(--text-muted); font-size: 0.9rem;">
-            Сразу забронируйте 3–4 двухместных номера (Twin) в <em>Comfort Hotel RunWay / Radisson RED Oslo Airport</em> или в центре у <code>Oslo S</code> с бесплатной отменой, чтобы вся группа жила в одном месте.
+            Сразу забронируйте <strong>2 двухместных номера (Twin)</strong> в <em>Comfort Hotel RunWay / Radisson RED Oslo Airport</em> или в центре у <code>Oslo S</code> с бесплатной отменой, чтобы вся четвёрка жила в одном месте.
           </p>
         </div>
       </div>
@@ -1052,7 +1067,7 @@
           isoDay0: '2027-05-01',
           isoOut: '2027-05-02',
           isoBack: '2027-05-05',
-          note: '💡 Плюс этого окна: Подходит, если у всей группы жёсткий лимит в 5 дней суммарно от вылета из дома до возвращения. На Шпицбергене 3 полные ночи (понедельник — снегоходы, вторник — хаски и ночёвка в леднике, среда — спуск и вылет в 14:05/14:45).',
+          note: '⚠️ Внимание: Очень плотный график! На Шпицбергене 3 ночи (Пн — снегоходы, Вт — хаски и ночёвка в леднике, Ср — спуск в 10:30–11:00 и вылет уже в 14:05/14:45). Любая задержка на леднике создаёт риск опоздать на рейс — надёжнее выбрать Окно 1 (3–7 мая).',
           surgePLN: 60
         }
       };
@@ -1086,6 +1101,31 @@
         });
       });
 
+      // Copy Shareable Link Button
+      const copyFlightsBtn = document.getElementById('copyFlightsLinkBtn');
+      if (copyFlightsBtn) {
+        copyFlightsBtn.addEventListener('click', async () => {
+          const shareUrl = `${window.location.origin}${window.location.pathname}`;
+          const originalText = copyFlightsBtn.textContent;
+          try {
+            await navigator.clipboard.writeText(shareUrl);
+          } catch (e) {
+            const tmp = document.createElement('textarea');
+            tmp.value = shareUrl;
+            tmp.style.position = 'fixed';
+            tmp.style.opacity = '0';
+            document.body.appendChild(tmp);
+            tmp.select();
+            document.execCommand('copy');
+            document.body.removeChild(tmp);
+          }
+          copyFlightsBtn.textContent = '✅ Ссылка скопирована!';
+          setTimeout(() => {
+            copyFlightsBtn.textContent = originalText;
+          }, 2200);
+        });
+      }
+
       // Multi-City Flight Calculator
       const rates = {
         PLN: { sym: 'PLN', r: 1 },
@@ -1093,14 +1133,14 @@
         NOK: { sym: 'NOK', r: 2.50 }
       };
 
-      let wawPax = 4; // + 2 KRK + 1 AMS = 7 total
+      let wawPax = 4;
+      let krkPax = 0;
+      let amsPax = 0;
       let bagMode = 'shared'; // 'all' | 'shared' | 'light'
       let includeOslo = true;
       let curr = 'PLN';
 
       function recalcFlights() {
-        const krkPax = 2;
-        const amsPax = 1;
         const totalPax = wawPax + krkPax + amsPax;
         const c = rates[curr];
         const surge = windowsData[activeWindow].surgePLN;
@@ -1109,12 +1149,12 @@
         // OSL <-> LYR base RT: 1080 PLN; +23kg bag RT: +360 PLN
         // Feeder WAW <-> OSL RT: 390 PLN (+surge); +23kg bag RT: +280 PLN
         // Feeder KRK <-> OSL RT: 410 PLN (+surge); +23kg bag RT: +290 PLN
-        // Feeder AMS <-> OSL RT: 710 PLN (+surge*0.5); +23kg bag RT: +270 PLN
+        // Feeder AMS <-> OSL RT: 710 PLN (+surge*0.4); +23kg bag RT: +270 PLN
         const bagAddLyr = bagMode === 'all' ? 360 : (bagMode === 'shared' ? 180 : 0);
         const bagAddPol = bagMode === 'all' ? 285 : (bagMode === 'shared' ? 145 : 0);
         const bagAddAms = bagMode === 'all' ? 270 : (bagMode === 'shared' ? 135 : 0);
 
-        // Oslo Day 0 hotel + airport train (~240 PLN in Twin; slight single surcharge if odd total group)
+        // Oslo Day 0 hotel + airport train (~245 PLN in Twin; slight single surcharge if odd total group)
         const oddSurcharge = (totalPax % 2 !== 0) ? Math.round(180 / totalPax) : 0;
         const osloCost = includeOslo ? (245 + oddSurcharge) : 0;
 
@@ -1127,10 +1167,14 @@
         const avgPerPaxPLN = grandTotalPLN / totalPax;
 
         const fmt = (valPLN) => `${Math.round(valPLN * c.r).toLocaleString('ru-RU')} ${c.sym}`;
+        const parts = [];
+        if (wawPax > 0) parts.push(`${wawPax} WAW`);
+        if (krkPax > 0) parts.push(`${krkPax} KRK`);
+        if (amsPax > 0) parts.push(`${amsPax} AMS`);
 
         document.getElementById('fcTotalPax').textContent = totalPax;
         document.getElementById('fcGrandTotal').textContent = fmt(grandTotalPLN);
-        document.getElementById('fcAvgPerPerson').textContent = `В среднем на участника (${wawPax} WAW + 2 KRK + 1 AMS): ~${fmt(avgPerPaxPLN)}`;
+        document.getElementById('fcAvgPerPerson').textContent = `В среднем на участника (${parts.join(' + ')}): ~${fmt(avgPerPaxPLN)}`;
         document.getElementById('fcWawPerPax').textContent = fmt(wawTotalPerPax);
         document.getElementById('fcKrkPerPax').textContent = fmt(krkTotalPerPax);
         document.getElementById('fcAmsPerPax').textContent = fmt(amsTotalPerPax);
@@ -1141,11 +1185,14 @@
         });
       }
 
-      document.querySelectorAll('[data-waw]').forEach(btn => {
+      document.querySelectorAll('[data-preset]').forEach(btn => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('[data-waw]').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
-          wawPax = parseInt(btn.dataset.waw, 10);
+          const [w, k, a] = btn.dataset.preset.split('-').map(n => parseInt(n, 10));
+          wawPax = w;
+          krkPax = k;
+          amsPax = a;
           recalcFlights();
         });
       });
