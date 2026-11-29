@@ -150,7 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   let currentTier = 'standard';
-  let currentGroupSize = 4;
+  let currentGroupSize = 5;
   let currentCurrency = 'PLN';
 
   const groupBtns = document.querySelectorAll('[data-group]');
