@@ -4,7 +4,8 @@
 
 ## 🌐 Живой сайт на GitHub Pages
 👉 **[https://arakitski.github.io/svalbard-trip/](https://arakitski.github.io/svalbard-trip/)**  
-✈️ **[Центр покупки авиабилетов](https://arakitski.github.io/svalbard-trip/flights.html)**
+✈️ **[Центр покупки авиабилетов](https://arakitski.github.io/svalbard-trip/flights.html)**  
+🏨 **[Отели и жильё (Шпицберген + Осло)](https://arakitski.github.io/svalbard-trip/hotels.html)**
 
 ---
 
@@ -21,8 +22,9 @@
 ---
 
 ## 📁 Структура репозитория
-* `index.html` — главная страница сайта (по умолчанию: 4 человека)
+* `index.html` — главная страница сайта (по умолчанию: 5 чел. + потенциально 6-й)
 * `flights.html` — интерактивный центр покупки авиабилетов и расчёта сбора в Осло
+* `hotels.html` — отдельная вкладка выбора отелей и жилья (Шпицберген + Осло + калькулятор)
 * `styles.css` — стили (темная арктическая тема, адаптивный дизайн)
 * `script.js` — интерактивность (аккордеон, калькулятор валют, чек-лист с localStorage)
 * `.github/workflows/deploy-pages.yml` — автоматический деплой на GitHub Pages при каждом пуше
