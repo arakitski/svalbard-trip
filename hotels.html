@@ -4,32 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Отели и Жильё: Шпицберген (3–7 мая) + Осло | Май 2027</title>
-  <meta name="description" content="Реальные проверенные цены и наличие жилья в Лонгйире (Шпицберген) на 3–7 мая 2027 для 5–6 человек (данные Booking.com от 29 нояб. 2026) + рекомендации по Осло.">
+  <meta name="description" content="Реальные проверенные цены и наличие жилья в Лонгйире (Шпицберген) на 3–7 мая 2027 для 5–6 человек (данные Booking.com и прямых сайтов от 29 нояб. 2026) + рекомендации по Осло.">
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    .hub-grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
-      gap: 22px;
-    }
-    .district-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-glass);
-      border-radius: var(--radius-md);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: var(--shadow-subtle);
-      min-width: 0;
-    }
-    .district-card.recommended {
-      border-color: rgba(16, 185, 129, 0.45);
-      background: linear-gradient(160deg, rgba(16, 185, 129, 0.08), rgba(14, 22, 38, 0.92));
-    }
     .matrix-table-wrap {
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
@@ -39,10 +19,10 @@
     }
     table.matrix-table {
       width: 100%;
-      min-width: 760px;
+      min-width: 780px;
       border-collapse: collapse;
       background: rgba(14, 22, 38, 0.88);
-      font-size: 0.91rem;
+      font-size: 0.9rem;
     }
     table.matrix-table th, table.matrix-table td {
       padding: 13px 14px;
@@ -54,42 +34,33 @@
       background: rgba(255, 255, 255, 0.04);
       color: var(--accent-cyan);
       font-weight: 700;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
     table.matrix-table tr:last-child td {
       border-bottom: none;
     }
-    .step-protocol-grid {
+    .vote-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 16px;
+      margin-top: 14px;
     }
-    .protocol-card {
-      background: rgba(14, 22, 38, 0.85);
-      border: 1px solid var(--border-glass);
-      border-radius: var(--radius-md);
-      padding: 22px;
+    .vote-box {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-sm);
+      padding: 16px;
       min-width: 0;
     }
-    .protocol-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: var(--accent-blue);
-      color: #fff;
-      font-weight: 800;
-      margin-bottom: 12px;
+    .vote-box.highlight {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.07);
     }
     @media (max-width: 768px) {
-      .district-card { padding: 18px 14px; }
       table.matrix-table { font-size: 0.82rem; }
       table.matrix-table th, table.matrix-table td { padding: 10px 11px; }
-      .protocol-card { padding: 18px 16px; }
       .quick-buy-bar .btn { width: 100%; }
     }
   </style>
@@ -109,7 +80,8 @@
           <li><a href="index.html" class="nav-link">← Главная</a></li>
           <li><a href="flights.html" class="nav-link">✈️ Билеты (5+1 ✅)</a></li>
           <li><a href="hotels.html" class="nav-link active">🏨 Отели и жильё</a></li>
-          <li><a href="#svalbard-hotels" class="nav-link">Живые цены (11)</a></li>
+          <li><a href="#shortlist" class="nav-link">Шорт-лист</a></li>
+          <li><a href="#svalbard-hotels" class="nav-link">Все 11 вариантов</a></li>
           <li><a href="#hotel-calc" class="nav-link">Калькулятор</a></li>
           <li><a href="#oslo-hotels" class="nav-link">Осло</a></li>
         </ul>
@@ -121,74 +93,155 @@
   <section class="hero" style="padding: 60px 0 40px;">
     <div class="container">
       <div class="hero-badge">
-        <span>✅ Живые цены Booking.com (29 нояб. 2026)</span>
+        <span>✅ Живые цены проверены (29 нояб. 2026)</span>
         <span>•</span>
-        <span>Лонгйир: Пн 3 мая – Пт 7 мая 2027 (4 ночи)</span>
+        <span>Лонгйир: Пн 3 – Пт 7 мая 2027 (4 ночи)</span>
         <span>•</span>
         <span>5–6 человек</span>
       </div>
-      <h1>Отели и Жильё: Реальные Цены на 3–7 Мая</h1>
+      <h1>Отели и Жильё: Голосование Команды</h1>
       <p class="hero-subtitle">
-        Проверено наличие в Лонгйире на <strong>Пн 3 – Пт 7 мая 2027</strong>: доступно ровно <strong>11 объектов</strong> (<em>Svalbard Lodge</em> и <em>The Vault</em> на Booking уже распроданы!). Ниже точные цены за 4 ночи с налогами и расчёт на человека для <strong>5 и 6 чел.</strong>
+        Проверено реальное наличие на <strong>3–7 мая 2027</strong> (Booking.com + прямые сайты): всего доступно <strong>11 объектов</strong> — из-за норвежского праздника <strong>6 мая (Вознесение)</strong> отели <em>The Vault</em> и <em>Svalbard Lodge</em> уже распроданы. Выбираем лучший вариант для <strong>5–6 человек</strong> с ценой с человека за 4 ночи!
       </p>
       <div class="hero-actions" style="margin-bottom: 35px;">
-        <a href="#svalbard-hotels" class="btn btn-primary">🏆 Смотреть Топ-варианты с ценами</a>
+        <a href="#shortlist" class="btn btn-primary">🏆 Шорт-лист для голосования (4 финалиста)</a>
         <a href="#hotel-calc" class="btn btn-secondary">🧮 Калькулятор жилья + Осло</a>
-        <a href="#oslo-hotels" class="btn btn-secondary">🇳🇴 Рекомендации по Осло</a>
+        <a href="#oslo-hotels" class="btn btn-secondary">🇳🇴 Локация в Осло</a>
         <button type="button" id="copyHotelsLinkBtn" class="btn btn-secondary">📋 Скопировать ссылку</button>
       </div>
 
       <!-- KPI Summary -->
       <div class="kpi-grid">
         <div class="kpi-card">
+          <div class="kpi-icon">👑</div>
+          <div class="kpi-value">Radisson: 2 513 PLN</div>
+          <div class="kpi-label">2×Standard (6 чел.) • Свои души • Завтрак • Беспл. отмена!</div>
+        </div>
+        <div class="kpi-card">
           <div class="kpi-icon">🏆</div>
           <div class="kpi-value">Haugen: 1 707 PLN</div>
-          <div class="kpi-label">ТОП-1 (на 6 чел.) • 9.4/10 • 6 кроватей • Беспл. отмена!</div>
+          <div class="kpi-label">3 номера (6 чел.) • 9.4/10 • Кухня • Беспл. отмена!</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-icon">💰</div>
           <div class="kpi-value">Coal Miners: 1 386 PLN</div>
-          <div class="kpi-label">Лучший бюджет (на 6 чел.) • 3 Twin • Завтрак вкл.!</div>
+          <div class="kpi-label">3 Twin (6 чел.) • Завтрак вкл. • 6 одн. кроватей</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-icon">🏠</div>
           <div class="kpi-value">Cozy Apt: 2 043 PLN</div>
-          <div class="kpi-label">Своя квартира 90 м² • 600 м от центра • 9.6/10</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-icon">👑</div>
-          <div class="kpi-value">Radisson: 2 920 PLN</div>
-          <div class="kpi-label">Лучший отель в центре (дешевле Mary-Ann's и Basecamp!)</div>
+          <div class="kpi-label">Квартира 90 м² (6 чел.) • 600 м до центра • 9.6/10</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 1: Live Verified Top Options + All 11 Table -->
+  <!-- Section 0: Team Shortlist Decision Guide -->
+  <section class="section" id="shortlist" style="padding-top: 20px;">
+    <div class="container">
+      <div class="glass-panel" style="border-color: rgba(16, 185, 129, 0.45);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+          <h2 style="font-size: 1.32rem; color: #fff;">🗳️ Быстрый Выбор для Команды: 4 Финалиста (3–7 мая, 4 ночи)</h2>
+          <span class="badge badge-warning">⚠️ 6 мая — праздник, номера быстро разбирают!</span>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 10px;">
+          <strong>Важно про завтраки и ночь в леднике:</strong> берём <strong>все 4 ночи (3–7 мая)</strong>, чтобы в четверг после спуска с ледника в 11:00 сразу пойти в горячий душ. Учитывайте: 4 завтрака отдельно в Лонгйире стоят <strong>~400 PLN/чел.</strong> (~90–106 PLN/утро), поэтому разница между <em>Haugen</em> без завтрака и <em>Radisson Blu 4★</em> с завтраком, сауной и своими санузлами — на деле всего <strong>~400–650 PLN/чел.</strong>!
+        </p>
+
+        <div class="vote-grid">
+          <div class="vote-box highlight">
+            <div style="font-weight: 800; color: var(--accent-emerald); margin-bottom: 6px;">1. 👑 Radisson Blu Polar (2 номера × 3 чел.)</div>
+            <div style="font-size: 0.87rem; color: var(--text-muted); line-height: 1.55;">
+              • <strong>2×Standard (беспл. отмена до 1 мая, 0 предоплаты):</strong><br>
+              &nbsp;&nbsp;6 чел.: <strong>2 513 PLN</strong> | 5 чел.: <strong>2 849 PLN</strong><br>
+              • <strong>2×Junior Suite (27 м², норм. диван):</strong><br>
+              &nbsp;&nbsp;6 чел.: <strong>2 762 PLN</strong> | 5 чел.: <strong>3 148 PLN</strong><br>
+              • <strong>Плюсы:</strong> 300 м до центра, <strong>свои души, завтрак, сауна/джакузи!</strong>
+            </div>
+          </div>
+
+          <div class="vote-box highlight">
+            <div style="font-weight: 800; color: var(--accent-cyan); margin-bottom: 6px;">2. 🏆 Haugen Pensjonat (3 номера, 9.4/10)</div>
+            <div style="font-size: 0.87rem; color: var(--text-muted); line-height: 1.55;">
+              • <strong>Бесплатная отмена ✅:</strong><br>
+              &nbsp;&nbsp;6 чел.: <strong>1 707 PLN</strong> | 5 чел.: <strong>~2 049 PLN</strong><br>
+              • <strong>Плюсы:</strong> 1.0 км от центра (8–10 мин), 6 отдельных мест, отличная кухня.<br>
+              • <strong>Минусы:</strong> общий душ, без завтрака (+~400 PLN на еду).
+            </div>
+          </div>
+
+          <div class="vote-box">
+            <div style="font-weight: 800; color: #fff; margin-bottom: 6px;">3. 💰 Coal Miners' Cabins (3 Twin, 8.8/10)</div>
+            <div style="font-size: 0.87rem; color: var(--text-muted); line-height: 1.55;">
+              • <strong>Цена (завтрак включён ✅):</strong><br>
+              &nbsp;&nbsp;6 чел.: <strong>1 386 PLN</strong> | 5 чел.: <strong>~1 664 PLN</strong><br>
+              • <strong>Плюсы:</strong> 6 отдельных односпальных кроватей, шведский стол.<br>
+              • <strong>Минусы:</strong> 2.2 км в гору (Nybyen), общий душ.
+            </div>
+          </div>
+
+          <div class="vote-box">
+            <div style="font-weight: 800; color: #fff; margin-bottom: 6px;">4. 🏠 Cozy Apartment Longyear (90 м², 9.6/10)</div>
+            <div style="font-size: 0.87rem; color: var(--text-muted); line-height: 1.55;">
+              • <strong>Цена (целая квартира с кухней):</strong><br>
+              &nbsp;&nbsp;6 чел.: <strong>2 043 PLN</strong> | 5 чел.: <strong>2 451 PLN</strong><br>
+              • <strong>Плюсы:</strong> 600 м от центра, балкон, своя гостиная и кухня.<br>
+              • <strong>Минусы:</strong> 1 ванная на всех, 4 двуспальные кровати.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Detailed Cards + Complete 11-Property Table -->
   <section class="section" id="svalbard-hotels">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Проверено 29 нояб. 2026 • Booking.com (3–7 мая 2027, 4 ночи)</span>
-        <h2 class="section-title">Топ-6 Реально Доступных Вариантов в Лонгйире</h2>
-        <p class="section-desc">Все цены ниже — <strong>реальные итоги за 4 ночи с налогами</strong>. <em>Важно: <strong>Svalbard Lodge</strong> и <strong>The Vault</strong> на Booking.com на эти даты уже недоступны!</em></p>
+        <span class="section-tag">Проверено 29 нояб. 2026 • Booking.com + Прямые сайты (3–7 мая 2027)</span>
+        <h2 class="section-title">Подробный Разбор Финалистов и Все 11 Доступных Объектов</h2>
+        <p class="section-desc">Итоговые цены за 4 ночи с налогами и расчёт на 1 человека отдельно для <strong>5 чел.</strong> и <strong>6 чел.</strong></p>
       </div>
 
       <div class="quick-buy-bar" style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 24px;">
-        <a href="https://www.booking.com/searchresults.html?ss=Longyearbyen&checkin=2027-05-03&checkout=2027-05-07&group_adults=6&no_rooms=3" target="_blank" rel="noopener" class="btn btn-primary" style="padding: 10px 18px; font-size: 0.9rem;">🔍 Открыть поиск на Booking (6 чел., 3 номера) ↗</a>
-        <a href="https://www.booking.com/searchresults.html?ss=Longyearbyen&checkin=2027-05-03&checkout=2027-05-07&group_adults=5&no_rooms=3" target="_blank" rel="noopener" class="btn btn-secondary" style="padding: 10px 18px; font-size: 0.9rem;">🔍 Открыть поиск на Booking (5 чел., 3 номера) ↗</a>
+        <a href="https://www.booking.com/searchresults.html?ss=Longyearbyen&checkin=2027-05-03&checkout=2027-05-07&group_adults=6&no_rooms=3" target="_blank" rel="noopener" class="btn btn-primary" style="padding: 10px 18px; font-size: 0.9rem;">🔍 Все отели Лонгйира на Booking (6 чел.) ↗</a>
+        <a href="https://www.booking.com/searchresults.html?ss=Longyearbyen&checkin=2027-05-03&checkout=2027-05-07&group_adults=5&no_rooms=3" target="_blank" rel="noopener" class="btn btn-secondary" style="padding: 10px 18px; font-size: 0.9rem;">🔍 Поиск на Booking (5 чел.) ↗</a>
+        <a href="https://hurtigrutensvalbard.com/en/booking/hotel" target="_blank" rel="noopener" class="btn btn-secondary" style="padding: 10px 18px; font-size: 0.9rem;">🏨 Прямая бронь Hurtigruten (Radisson / Coal Miners) ↗</a>
       </div>
 
       <!-- Cards Grid: Top 6 Live Verified -->
       <div class="activities-grid" style="margin-bottom: 30px;">
-        <!-- 1. Haugen Pensjonat -->
+        <!-- 1. Radisson Blu Polar (2 rooms!) -->
         <div class="activity-card" style="border-color: rgba(16, 185, 129, 0.55);">
           <div>
             <div class="activity-badge-row">
-              <span class="badge badge-success">🏆 ТОП-1 ВЫБОР</span>
+              <span class="badge badge-success">👑 ЛУЧШИЙ КОМФОРТ</span>
+              <span class="badge badge-success">Беспл. отмена до 1 мая • 0 предопл.</span>
+            </div>
+            <h3 class="activity-title"><a href="https://www.booking.com/hotel/no/radisson-blu-polar-spitsbergen.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=6&no_rooms=2" target="_blank" rel="noopener">Radisson Blu Polar Hotel (8.5/10) ↗</a></h3>
+            <p class="activity-desc"><strong>300 м от центра!</strong> <strong>Свои ванные, завтрак шведский стол, сауна и джакузи на улице</strong> + паб <em>Barentz</em>.<br>• <strong>2×Standard (24 м², 3+3):</strong> <code>15 075 PLN</code> беспл. отмена (<code>12 814 PLN</code> невозвр.)<br>• <strong>2×Junior Suite (27 м², 2 одн. + норм. диван):</strong> <code>16 574 PLN</code> беспл. отмена (<code>14 088 PLN</code> невозвр.)<br>• <em>Также проверьте прямой тариф на Hurtigruten!</em></p>
+          </div>
+          <div>
+            <div class="activity-meta" style="flex-direction: column; align-items: flex-start; gap: 6px;">
+              <span class="activity-price">👤 5 чел. (беспл. отм.): <strong>2 849 PLN</strong> <span style="font-weight: 500; font-size: 0.83rem; color: var(--text-muted);">(Std) / 3 148 (JS)</span></span>
+              <span class="activity-price" style="color: var(--accent-emerald);">👤 6 чел. (беспл. отм.): <strong>2 513 PLN</strong> <span style="font-weight: 500; font-size: 0.83rem; color: var(--text-muted);">(Std) / 2 762 (JS)</span></span>
+            </div>
+            <div class="buy-btn-row" style="margin-top: 10px;">
+              <a href="https://www.booking.com/hotel/no/radisson-blu-polar-spitsbergen.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=6&no_rooms=2" target="_blank" rel="noopener" class="activity-btn">Booking (2 номера) ↗</a>
+              <a href="https://hurtigrutensvalbard.com/en/booking/hotel" target="_blank" rel="noopener" class="activity-btn">Hurtigruten напрямую ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Haugen Pensjonat -->
+        <div class="activity-card" style="border-color: rgba(56, 189, 248, 0.5);">
+          <div>
+            <div class="activity-badge-row">
+              <span class="badge badge-success">🏆 ЛУЧШАЯ ЦЕНА/ЛОКАЦИЯ</span>
               <span class="badge badge-success">Бесплатная отмена ✅</span>
             </div>
             <h3 class="activity-title"><a href="https://www.booking.com/hotel/no/haugen-pensjonat-svalbard.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=6&no_rooms=3" target="_blank" rel="noopener">Haugen Pensjonat Svalbard (9.4/10) ↗</a></h3>
-            <p class="activity-desc"><strong>1.0 км от центра</strong> (8–10 мин пешком), 604 отзыва. <strong>3 номера = 6 отдельных спальных мест</strong> (3 большие кровати + 3 диван-кровати), общий душ, отличная <strong>общая кухня</strong>. Идеальный баланс цены, близости и <strong>бесплатной отмены</strong> (спокойно ждём 6-го)!</p>
+            <p class="activity-desc"><strong>1.0 км от центра</strong> (8–10 мин пешком), 604 отзыва. <strong>3 номера = 6 отдельных спальных мест</strong> (3 большие кровати + 3 диван-кровати), общий душ, отличная <strong>общая кухня</strong>. Завтрак не включён (скидка на завтрак в соседнем <em>Funken Lodge</em> ~266 NOK).</p>
           </div>
           <div>
             <div class="activity-meta" style="flex-direction: column; align-items: flex-start; gap: 6px;">
@@ -202,7 +255,7 @@
           </div>
         </div>
 
-        <!-- 2. Coal Miners' Cabins -->
+        <!-- 3. Coal Miners' Cabins -->
         <div class="activity-card" style="border-color: rgba(56, 189, 248, 0.45);">
           <div>
             <div class="activity-badge-row">
@@ -210,7 +263,7 @@
               <span class="badge badge-success">Завтрак включён ✅</span>
             </div>
             <h3 class="activity-title"><a href="https://www.booking.com/hotel/no/coal-miners-cabins.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=6&no_rooms=3" target="_blank" rel="noopener">Coal Miners' Cabins (8.8/10) ↗</a></h3>
-            <p class="activity-desc"><strong>2.2 км от центра</strong> (Nybyen, 1 215 отзывов). <strong>3 полноценных Twin-номера = 6 односпальных кроватей</strong> (общий душ) + <strong>завтрак шведский стол включён!</strong> Сильно лучше Gjestehuset 102 (где 4 человека в дорме с двухъярусными кроватями) всего за +165 PLN/чел.</p>
+            <p class="activity-desc"><strong>2.2 км от центра</strong> (Nybyen, 1 215 отзывов). <strong>3 полноценных Twin-номера = 6 односпальных кроватей</strong> (общий душ) + <strong>завтрак шведский стол включён!</strong> Лучше Gjestehuset 102 (где 4 человека в дорме с двухъярусными кроватями) всего за +165 PLN/чел.</p>
           </div>
           <div>
             <div class="activity-meta" style="flex-direction: column; align-items: flex-start; gap: 6px;">
@@ -224,15 +277,15 @@
           </div>
         </div>
 
-        <!-- 3. Cozy Apartment Longyear -->
-        <div class="activity-card" style="border-color: rgba(56, 189, 248, 0.45);">
+        <!-- 4. Cozy Apartment Longyear -->
+        <div class="activity-card">
           <div>
             <div class="activity-badge-row">
               <span class="badge badge-success">🏠 КВАРТИРА 90 м²</span>
               <span class="badge badge-info">0.6 км • 9.6/10</span>
             </div>
             <h3 class="activity-title"><a href="https://www.booking.com/hotel/no/cozy-apartment-longyear.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=6&no_rooms=1" target="_blank" rel="noopener">Cozy Apartment Longyear (9.6/10) ↗</a></h3>
-            <p class="activity-desc"><strong>600 м от центра</strong> (5 мин пешком!), рейтинг 9.6/10. Целая 3-спальная квартира <strong>90 м² с балконом и кухней</strong>, 1 ванная и <strong>4 двуспальные кровати</strong> (для 5–6 чел. 1–2 пары делят двуспальные кровати — проверьте, всем ли ок).</p>
+            <p class="activity-desc"><strong>600 м от центра</strong> (5 мин пешком!), рейтинг 9.6/10. Целая 3-спальная квартира <strong>90 м² с балконом и кухней</strong>, 1 ванная и <strong>4 двуспальные кровати</strong> (для 5–6 чел. 1–2 пары делят двуспальные кровати — уточнить в группе).</p>
           </div>
           <div>
             <div class="activity-meta" style="flex-direction: column; align-items: flex-start; gap: 6px;">
@@ -245,7 +298,7 @@
           </div>
         </div>
 
-        <!-- 4. Koselig rekkehus -->
+        <!-- 5. Koselig rekkehus -->
         <div class="activity-card">
           <div>
             <div class="activity-badge-row">
@@ -253,7 +306,7 @@
               <span class="badge badge-warning">⚠️ 3 двуспальные кровати</span>
             </div>
             <h3 class="activity-title"><a href="https://www.booking.com/hotel/no/koselig-rekkehus-i-longyearbyen.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=6&no_rooms=1" target="_blank" rel="noopener">Koselig rekkehus i Longyearbyen (9.6/10) ↗</a></h3>
-            <p class="activity-desc"><strong>800 м от центра</strong>, рейтинг 9.6/10! Целый дом 61 м² (3 спальни, гостиная, кухня, 1 ванная) по супер-цене. <strong>Главный нюанс:</strong> всего <strong>3 двуспальные кровати</strong> (на 6 мужчин придётся спать по двое на двуспальной!).</p>
+            <p class="activity-desc"><strong>800 м от центра</strong>, рейтинг 9.6/10! Целый дом 61 м² (3 спальни, гостиная, кухня, 1 ванная) по супер-цене. <strong>Главный нюанс:</strong> всего <strong>3 двуспальные кровати</strong> (на 5–6 человек 2–3 пары спят на одной кровати).</p>
           </div>
           <div>
             <div class="activity-meta" style="flex-direction: column; align-items: flex-start; gap: 6px;">
@@ -262,28 +315,6 @@
             </div>
             <div class="buy-btn-row" style="margin-top: 10px;">
               <a href="https://www.booking.com/hotel/no/koselig-rekkehus-i-longyearbyen.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=6&no_rooms=1" target="_blank" rel="noopener" class="activity-btn">Booking (3–7 мая) ↗</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- 5. Radisson Blu Polar -->
-        <div class="activity-card">
-          <div>
-            <div class="activity-badge-row">
-              <span class="badge badge-info">👑 ЛУЧШИЙ ОТЕЛЬ В ЦЕНТРЕ</span>
-              <span class="badge badge-success">Завтрак + Сауна ✅</span>
-            </div>
-            <h3 class="activity-title"><a href="https://www.booking.com/hotel/no/radisson-blu-polar-spitsbergen.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=6&no_rooms=3" target="_blank" rel="noopener">Radisson Blu Polar Hotel (8.5/10) ↗</a></h3>
-            <p class="activity-desc"><strong>300 м от центра</strong>! <strong>3 Standard номера (6 отдельных кроватей, свои санузлы!)</strong> + завтрак + сауна/джакузи с видом на горы + паб <em>Barentz</em>. На эти даты <strong>дешевле Mary-Ann's (20 516), Polfareren (22 176) и Basecamp (22 332)!</strong></p>
-          </div>
-          <div>
-            <div class="activity-meta" style="flex-direction: column; align-items: flex-start; gap: 6px;">
-              <span class="activity-price">👤 5 чел.: <strong>~3 504 PLN / чел.</strong> <span style="font-weight: 500; font-size: 0.84rem; color: var(--text-muted);">(итого 17 522 PLN)</span></span>
-              <span class="activity-price" style="color: var(--accent-emerald);">👤 6 чел.: <strong>2 920 PLN / чел.</strong> <span style="font-weight: 500; font-size: 0.84rem; color: var(--text-muted);">(итого 17 522 PLN)</span></span>
-            </div>
-            <div class="buy-btn-row" style="margin-top: 10px;">
-              <a href="https://www.booking.com/hotel/no/radisson-blu-polar-spitsbergen.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=6&no_rooms=3" target="_blank" rel="noopener" class="activity-btn">Booking (3–7 мая) ↗</a>
-              <a href="https://hurtigrutensvalbard.com/en/hotels-and-accommodation/radisson-blu-polar-hotel-spitsbergen" target="_blank" rel="noopener" class="activity-btn">Hurtigruten ↗</a>
             </div>
           </div>
         </div>
@@ -313,8 +344,8 @@
 
       <!-- Complete 11-Property Live Comparison Table -->
       <div class="glass-panel">
-        <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 8px;">📊 Все 11 Доступных Объектов в Лонгйире (Booking.com • 3–7 мая 2027)</h3>
-        <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 14px;">Отсортировано по цене. Итоговая цена за 4 ночи с налогами (для 6 чел. / 3 номера) + пересчёт на 1 человека при 5 и 6 участниках.</p>
+        <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 8px;">📊 Полная Сводка Всех 11 Доступных Объектов (13 вариантов • 3–7 мая 2027, 4 ночи)</h3>
+        <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 14px;">Все цены с налогами и сборами (проверено 29 нояб. 2026). <em>Svalbard Hotell | The Vault</em> и <em>Svalbard Lodge</em> распроданы на 6 мая (праздник Вознесение).</p>
         <div class="mobile-scroll-hint">← Прокрутите таблицу вбок →</div>
         <div class="matrix-table-wrap">
           <table class="matrix-table">
@@ -323,7 +354,7 @@
                 <th>Объект (рейтинг)</th>
                 <th>До центра</th>
                 <th>Комнаты / Кровати / Условия</th>
-                <th>Итого 4н (PLN)</th>
+                <th>Итого 4н (6 чел.)</th>
                 <th>На 1 чел. (5 чел.)</th>
                 <th>На 1 чел. (6 чел.)</th>
               </tr>
@@ -369,10 +400,26 @@
                 <td>2 451 PLN</td>
                 <td><strong>2 043 PLN</strong></td>
               </tr>
-              <tr style="background: rgba(56, 189, 248, 0.05);">
-                <td><a href="https://www.booking.com/hotel/no/radisson-blu-polar-spitsbergen.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=6&no_rooms=3" target="_blank" rel="noopener" style="color:#fff;">👑 <strong>Radisson Blu Polar</strong> (8.5) ↗</a></td>
+              <tr style="background: rgba(16, 185, 129, 0.11);">
+                <td><a href="https://www.booking.com/hotel/no/radisson-blu-polar-spitsbergen.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=6&no_rooms=2" target="_blank" rel="noopener" style="color:#fff;">👑 <strong>Radisson Blu (2×Standard)</strong> (8.5) ↗</a></td>
                 <td>300 м</td>
-                <td><strong>3 Standard (6 одн. кроватей, свои души)</strong> • <strong>Завтрак + сауна</strong></td>
+                <td><strong>2×Standard (3+3, свои души)</strong> • <strong>Завтрак + сауна + беспл. отмена до 1 мая ✅</strong></td>
+                <td><strong>15 075 PLN</strong><br><span style="font-size:0.78rem;color:var(--text-muted);">(невозвр. 12 814)</span></td>
+                <td><strong>2 849 PLN</strong><br><span style="font-size:0.78rem;color:var(--text-muted);">(14 243 PLN)</span></td>
+                <td><strong>2 513 PLN</strong><br><span style="font-size:0.78rem;color:var(--text-muted);">(невозвр. 2 136)</span></td>
+              </tr>
+              <tr style="background: rgba(16, 185, 129, 0.07);">
+                <td><a href="https://www.booking.com/hotel/no/radisson-blu-polar-spitsbergen.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=6&no_rooms=2" target="_blank" rel="noopener" style="color:#fff;">👑 <strong>Radisson Blu (2×Junior Suite)</strong> (8.5) ↗</a></td>
+                <td>300 м</td>
+                <td><strong>2×Suite 27 м² (2 одн. + норм. диван, свои души)</strong> • <strong>Завтрак + беспл. отмена ✅</strong></td>
+                <td><strong>16 574 PLN</strong><br><span style="font-size:0.78rem;color:var(--text-muted);">(невозвр. 14 088)</span></td>
+                <td><strong>3 148 PLN</strong><br><span style="font-size:0.78rem;color:var(--text-muted);">(15 741 PLN)</span></td>
+                <td><strong>2 762 PLN</strong><br><span style="font-size:0.78rem;color:var(--text-muted);">(невозвр. 2 348)</span></td>
+              </tr>
+              <tr>
+                <td><a href="https://www.booking.com/hotel/no/radisson-blu-polar-spitsbergen.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=6&no_rooms=3" target="_blank" rel="noopener" style="color:#fff;"><strong>Radisson Blu (3×Standard Twin)</strong> (8.5) ↗</a></td>
+                <td>300 м</td>
+                <td>3 Twin (по 2 чел., свои души) • Завтрак + сауна</td>
                 <td><strong>17 522 PLN</strong></td>
                 <td>~3 504 PLN</td>
                 <td><strong>2 920 PLN</strong></td>
@@ -386,12 +433,12 @@
                 <td><strong>3 323 PLN</strong></td>
               </tr>
               <tr>
-                <td><a href="https://www.booking.com/hotel/no/mary-ann-s-polarrigg.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=6&no_rooms=3" target="_blank" rel="noopener" style="color:#fff;"><strong>Mary-Ann's Polarrigg</strong> (9.0) ↗</a></td>
+                <td><a href="https://polarriggen.com/" target="_blank" rel="noopener" style="color:#fff;"><strong>Mary-Ann's Polarrigg</strong> (9.0) ↗</a></td>
                 <td>300 м</td>
-                <td>⚠️ Только <strong>6 Single с общ. душем</strong> • Завтрак + беспл. отмена</td>
-                <td><strong>20 516 PLN</strong></td>
-                <td>3 419 PLN <em>(5×Sgl)</em></td>
-                <td><strong>3 419 PLN</strong></td>
+                <td>⚠️ Только <strong>Single с общ. душем</strong> (напрямую 17 858 / Booking 20 516) • Беспл. отмена</td>
+                <td><strong>17 858 PLN</strong><br><span style="font-size:0.78rem;color:var(--text-muted);">(Booking 20 516)</span></td>
+                <td>2 976 PLN <em>(напрямую)</em></td>
+                <td><strong>2 976 PLN</strong></td>
               </tr>
               <tr>
                 <td><a href="https://www.booking.com/hotel/no/svalbard.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=6&no_rooms=3" target="_blank" rel="noopener" style="color:#fff;"><strong>Svalbard Hotell | Polfareren</strong> (9.0) ↗</a></td>
@@ -424,13 +471,13 @@
     </div>
   </section>
 
-  <!-- Section 2: Interactive Accommodation Calculator (Real Booking.com Totals) -->
+  <!-- Section 2: Interactive Accommodation Calculator (Exact 5 vs 6 Totals) -->
   <section class="section" id="hotel-calc">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Реальные цены Booking.com • 3–7 мая 2027</span>
+        <span class="section-tag">Точные цены 29 нояб. 2026 • 3–7 мая 2027</span>
         <h2 class="section-title">Калькулятор Жилья (Шпицберген + Осло)</h2>
-        <p class="section-desc">Расчёт на базе реальных цен Booking.com (29 нояб. 2026) — переключите 5 или 6 человек и выберите объект.</p>
+        <p class="section-desc">Переключите 5 или 6 человек и выберите вариант — увидите точную долю каждого участника.</p>
       </div>
 
       <div class="glass-panel">
@@ -445,16 +492,16 @@
             </div>
 
             <div class="control-group">
-              <label class="control-label">Объект в Лонгйире (реальные цены за 4 ночи):</label>
+              <label class="control-label">Вариант в Лонгйире (4 ночи, 3–7 мая):</label>
               <div class="btn-group">
-                <button class="btn-toggle active" data-hotel="haugen">🏆 Haugen (10 244)</button>
-                <button class="btn-toggle" data-hotel="coalminers">💰 Coal Miners (8 318)</button>
-                <button class="btn-toggle" data-hotel="koselig">🏡 Koselig дом (8 733)</button>
+                <button class="btn-toggle active" data-hotel="radisson_2std">👑 Radisson 2×Std (Беспл. отм.)</button>
+                <button class="btn-toggle" data-hotel="radisson_2js">👑 Radisson 2×Jr Suite (Беспл. отм.)</button>
+                <button class="btn-toggle" data-hotel="haugen">🏆 Haugen (10 244, Беспл. отм.)</button>
+                <button class="btn-toggle" data-hotel="coalminers">💰 Coal Miners (8 318 + завтрак)</button>
                 <button class="btn-toggle" data-hotel="cozy">🏠 Cozy Apt 90м² (12 256)</button>
-                <button class="btn-toggle" data-hotel="radisson">👑 Radisson Polar (17 522)</button>
-                <button class="btn-toggle" data-hotel="g102">💵 Gjestehuset 102 (7 324)</button>
-                <button class="btn-toggle" data-hotel="polfareren">Polfareren (22 176)</button>
-                <button class="btn-toggle" data-hotel="basecamp">Basecamp (22 332)</button>
+                <button class="btn-toggle" data-hotel="koselig">🏡 Koselig дом (8 733)</button>
+                <button class="btn-toggle" data-hotel="radisson_3std">Radisson 3×Twin (17 522)</button>
+                <button class="btn-toggle" data-hotel="maryann">Mary-Ann's напрямую (5/6 Sgl)</button>
               </div>
             </div>
 
@@ -479,27 +526,27 @@
           <div class="calc-result-box">
             <div>
               <div class="calc-total-label">Жильё на 1 человека (<span id="hcSummaryTag">5 чел. • 4н Лонгйир + 2н Осло</span>):</div>
-              <div class="calc-total-value" id="hcPerPerson">2 574 PLN</div>
-              <div class="calc-subtotal-value" id="hcGroupTotal">Всего на группу (5 чел.): 12 869 PLN</div>
+              <div class="calc-total-value" id="hcPerPerson">3 385 PLN</div>
+              <div class="calc-subtotal-value" id="hcGroupTotal">Всего на группу (5 чел.): 16 923 PLN</div>
             </div>
 
             <ul class="calc-breakdown-list">
               <li class="calc-breakdown-item">
-                <span>🏔️ Лонгйир (<span id="hcHotelName">Haugen Pensjonat Svalbard</span>):</span>
-                <span id="hcSvalCost">2 049 PLN / чел.</span>
+                <span>🏔️ Лонгйир (<span id="hcHotelName">Radisson Blu Polar (2×Standard)</span>):</span>
+                <span id="hcSvalCost">2 849 PLN / чел.</span>
               </li>
               <li class="calc-breakdown-item">
                 <span>🇳🇴 Осло (<span id="hcOsloLabel">2 ночи у терминала OSL</span>):</span>
-                <span id="hcOsloCost">525 PLN / чел.</span>
+                <span id="hcOsloCost">536 PLN / чел.</span>
               </li>
               <li class="calc-breakdown-item">
                 <span>🛏️ Детали:</span>
-                <span id="hcRoomConfig">3 номера (6 мест), беспл. отмена ✅</span>
+                <span id="hcRoomConfig">2 номера (3+2), свои души, завтрак, беспл. отмена до 1 мая ✅</span>
               </li>
             </ul>
 
             <div style="margin-top: 16px;">
-              <a id="hcBookBtn" href="https://www.booking.com/hotel/no/haugen-pensjonat-svalbard.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=6&no_rooms=3" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%; text-align: center;">Открыть выбранный объект на Booking ↗</a>
+              <a id="hcBookBtn" href="https://www.booking.com/hotel/no/radisson-blu-polar-spitsbergen.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=5&no_rooms=2" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%; text-align: center;">Открыть выбранный вариант ↗</a>
             </div>
           </div>
         </div>
@@ -511,9 +558,9 @@
   <section class="section" id="oslo-hotels">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">2 Ночи в Осло • Под Наши Рейсы</span>
+        <span class="section-tag">2 Ночи в Осло • Под Наши Выкупленные Рейсы</span>
         <h2 class="section-title">Рекомендации по Расположению в Осло</h2>
-        <p class="section-desc">Конкретный отель в Осло выберете сами — ниже критические нюансы по локации под время вылетов.</p>
+        <p class="section-desc">Конкретный отель в Осло выберем отдельно — ниже главные требования к локации под время вылетов.</p>
       </div>
 
       <div class="calc-container">
@@ -555,11 +602,12 @@
       <div class="footer-links">
         <a href="index.html">← Главная</a>
         <a href="flights.html">✈️ Билеты</a>
-        <a href="#svalbard-hotels">Живые цены (11)</a>
+        <a href="#shortlist">Шорт-лист</a>
+        <a href="#svalbard-hotels">Все 11 вариантов</a>
         <a href="#hotel-calc">Калькулятор</a>
         <a href="#oslo-hotels">Осло</a>
       </div>
-      <p>Отели и жильё • Реальные цены Booking.com (29 нояб. 2026) • Шпицберген 3–7 мая 2027</p>
+      <p>Отели и жильё • Проверенные живые цены (29 нояб. 2026) • Шпицберген 3–7 мая 2027</p>
     </div>
   </footer>
 
@@ -603,7 +651,7 @@
         });
       }
 
-      // Live Verified Booking.com Totals (May 3-7, 2027 — 4 nights, taxes included, PLN)
+      // Live Verified Totals (May 3-7, 2027 — 4 nights, taxes included, PLN)
       const rates = {
         PLN: { sym: 'PLN', r: 1 },
         EUR: { sym: '€', r: 0.232 },
@@ -611,58 +659,74 @@
       };
 
       const hotelsData = {
+        radisson_2std: {
+          name: 'Radisson Blu Polar (2×Standard)',
+          total5PLN: 14243,
+          total6PLN: 15075,
+          info5: '2 номера (3+2), свои души, завтрак, сауна • Беспл. отмена до 1 мая ✅',
+          info6: '2 номера (3+3), свои души, завтрак, сауна • Беспл. отмена до 1 мая ✅',
+          urlBase: 'https://www.booking.com/hotel/no/radisson-blu-polar-spitsbergen.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&no_rooms=2'
+        },
+        radisson_2js: {
+          name: 'Radisson Blu Polar (2×Junior Suite)',
+          total5PLN: 15741,
+          total6PLN: 16574,
+          info5: '2 люкса 27 м² (3+2, диван-кровать), завтрак, сауна • Беспл. отмена ✅',
+          info6: '2 люкса 27 м² (3+3, диван-кровать), завтрак, сауна • Беспл. отмена ✅',
+          urlBase: 'https://www.booking.com/hotel/no/radisson-blu-polar-spitsbergen.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&no_rooms=2'
+        },
         haugen: {
           name: 'Haugen Pensjonat Svalbard',
-          totalPLN: 10244,
-          info: '3 номера (6 мест), общ. душ, кухня • Беспл. отмена ✅',
-          url: 'https://www.booking.com/hotel/no/haugen-pensjonat-svalbard.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=6&no_rooms=3'
+          total5PLN: 10244,
+          total6PLN: 10244,
+          info5: '3 номера (6 мест), общ. душ, кухня (без завтрака) • Беспл. отмена ✅',
+          info6: '3 номера (6 мест), общ. душ, кухня (без завтрака) • Беспл. отмена ✅',
+          urlBase: 'https://www.booking.com/hotel/no/haugen-pensjonat-svalbard.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&no_rooms=3'
         },
         coalminers: {
           name: "Coal Miners' Cabins",
-          totalPLN: 8318,
-          info: '3 Twin (6 одн. кроватей), общ. душ • Завтрак вкл. ✅',
-          url: 'https://www.booking.com/hotel/no/coal-miners-cabins.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=6&no_rooms=3'
-        },
-        koselig: {
-          name: 'Koselig rekkehus (61 м²)',
-          totalPLN: 8733,
-          info: 'Дом 3 спальни, кухня • ⚠️ 3 двуспальные кровати',
-          url: 'https://www.booking.com/hotel/no/koselig-rekkehus-i-longyearbyen.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=6&no_rooms=1'
+          total5PLN: 8318,
+          total6PLN: 8318,
+          info5: '3 Twin (6 одн. кроватей), общ. душ • Завтрак вкл. ✅ (Nybyen 2.2 км)',
+          info6: '3 Twin (6 одн. кроватей), общ. душ • Завтрак вкл. ✅ (Nybyen 2.2 км)',
+          urlBase: 'https://www.booking.com/hotel/no/coal-miners-cabins.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&no_rooms=3'
         },
         cozy: {
           name: 'Cozy Apartment Longyear (90 м²)',
-          totalPLN: 12256,
-          info: 'Квартира 3 спальни, балкон, кухня • 4 двуспальные кровати',
-          url: 'https://www.booking.com/hotel/no/cozy-apartment-longyear.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=6&no_rooms=1'
+          total5PLN: 12256,
+          total6PLN: 12256,
+          info5: 'Квартира 3 спальни, балкон, кухня, 1 ванна • 4 двуспальных (0.6 км)',
+          info6: 'Квартира 3 спальни, балкон, кухня, 1 ванна • 4 двуспальных (0.6 км)',
+          urlBase: 'https://www.booking.com/hotel/no/cozy-apartment-longyear.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&no_rooms=1'
         },
-        radisson: {
-          name: 'Radisson Blu Polar Hotel',
-          totalPLN: 17522,
-          info: '3 Standard (6 одн. кроватей, свои души) • Завтрак + сауна',
-          url: 'https://www.booking.com/hotel/no/radisson-blu-polar-spitsbergen.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=6&no_rooms=3'
+        koselig: {
+          name: 'Koselig rekkehus (61 м²)',
+          total5PLN: 8733,
+          total6PLN: 8733,
+          info5: 'Дом 3 спальни, кухня, 1 ванна • ⚠️ только 3 двуспальные кровати',
+          info6: 'Дом 3 спальни, кухня, 1 ванна • ⚠️ только 3 двуспальные кровати',
+          urlBase: 'https://www.booking.com/hotel/no/koselig-rekkehus-i-longyearbyen.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&no_rooms=1'
         },
-        g102: {
-          name: 'Gjestehuset 102',
-          totalPLN: 7324,
-          info: '⚠️ 1 Twin + 4 койки в дорме • Завтрак вкл.',
-          url: 'https://www.booking.com/hotel/no/gjestehuset102.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=6&no_rooms=3'
+        radisson_3std: {
+          name: 'Radisson Blu Polar (3×Standard Twin)',
+          total5PLN: 17522,
+          total6PLN: 17522,
+          info5: '3 Twin (по 2 чел., свои души) • Завтрак + сауна (300 м)',
+          info6: '3 Twin (по 2 чел., свои души) • Завтрак + сауна (300 м)',
+          urlBase: 'https://www.booking.com/hotel/no/radisson-blu-polar-spitsbergen.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&no_rooms=3'
         },
-        polfareren: {
-          name: 'Svalbard Hotell | Polfareren',
-          totalPLN: 22176,
-          info: '3 Standard Pluss (свои души) • Завтрак + беспл. отмена',
-          url: 'https://www.booking.com/hotel/no/svalbard.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=6&no_rooms=3'
-        },
-        basecamp: {
-          name: 'Basecamp Hotel',
-          totalPLN: 22332,
-          info: '3 Twin (6 одн. кроватей, свои души) • Завтрак вкл.',
-          url: 'https://www.booking.com/hotel/no/basecamp-trappers-lodge.en-gb.html?checkin=2027-05-03&checkout=2027-05-07&group_adults=6&no_rooms=3'
+        maryann: {
+          name: "Mary-Ann's Polarrigg (напрямую)",
+          total5PLN: 14882,
+          total6PLN: 17858,
+          info5: '5 Single с общ. душем (напрямую Mews) • Завтрак + беспл. отмена',
+          info6: '6 Single с общ. душем (напрямую Mews) • Завтрак + беспл. отмена',
+          urlBase: 'https://polarriggen.com/'
         }
       };
 
       let hGroup = 5;
-      let hKey = 'haugen';
+      let hKey = 'radisson_2std';
       let hOsloNights = 2;
       let hCurr = 'PLN';
 
@@ -671,7 +735,7 @@
         const c = rates[hCurr];
         const fmt = (valPLN) => `${Math.round(valPLN * c.r).toLocaleString('ru-RU')} ${c.sym}`;
 
-        const svalTotalPLN = h.totalPLN;
+        const svalTotalPLN = (hGroup === 5) ? h.total5PLN : h.total6PLN;
         const svalPerPaxPLN = svalTotalPLN / hGroup;
 
         // Oslo hotel (2 nights near OSL): ~460 PLN/night Twin, ~420 PLN/night Single
@@ -690,8 +754,12 @@
         document.getElementById('hcSvalCost').textContent = `${fmt(svalPerPaxPLN)} / чел.`;
         document.getElementById('hcOsloLabel').textContent = hOsloNights ? `${hOsloNights} ночи у терминала OSL` : 'не включено';
         document.getElementById('hcOsloCost').textContent = hOsloNights ? `${fmt(osloPerPaxPLN)} / чел.` : `0 ${c.sym}`;
-        document.getElementById('hcRoomConfig').textContent = h.info;
-        document.getElementById('hcBookBtn').href = h.url;
+        document.getElementById('hcRoomConfig').textContent = (hGroup === 5) ? h.info5 : h.info6;
+
+        const finalUrl = h.urlBase.includes('booking.com')
+          ? `${h.urlBase}&group_adults=${hGroup}`
+          : h.urlBase;
+        document.getElementById('hcBookBtn').href = finalUrl;
       }
 
       const bindGroup = (attr, cb) => {
