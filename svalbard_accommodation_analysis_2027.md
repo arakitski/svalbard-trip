@@ -1,9 +1,9 @@
 # 🏨 Анализ Жилья в Лонгйире: 5 Человек (1 пара + 3 мужчин) • 3–7 мая 2027
 
-*Живое наличие проверено: **3 декабря 2026** (прямой Opera PMS Hurtigruten Svalbard + Svalbard Adventures + база Booking.com)*  
+*Живое наличие проверено: **4 декабря 2026** (прямой Opera PMS Hurtigruten Svalbard + Svalbard Adventures + база Booking.com)*  
 *Состав группы: **5 человек (1 пара + 3 мужчин)** • **Пн 3 мая – Пт 7 мая 2027 (все 4 ночи, 0% погодного риска)** • Курс: `1 NOK = 0.416 PLN`*
 
-> **🚨 Изменение наличия на 3 дек. 2026:** В *Coal Miners' Cabins* бюджетные `Economy Twin (STD)` уже **распроданы** на 3–5 мая! Доступны `Standard Twin (STR, новый душ)`, `Triple Room (FTR, 3 одн. + раковина)`, `Family Room (FAM, свой душ)` и `Single (SSN)`. В *Radisson Blu Polar* и *Funken Lodge* все нужные категории открыты на 1, 2, 3 и 4 ночи без доплат на 6 мая (Вознесение).
+> **🚨 Изменение наличия на 4 дек. 2026:** В *Coal Miners' Cabins* бюджетные `Economy Twin (STD)` уже **распроданы** на 3–5 мая! Доступны `Standard Twin (STR, новый душ)`, `Triple Room (FTR, 3 одн. + раковина)`, `Family Room (FAM, свой душ)` и `Single (SSN)`. В *Radisson Blu Polar* и *Funken Lodge* все нужные категории открыты на 1, 2, 3 и 4 ночи без доплат на 6 мая (Вознесение).
 
 ---
 
